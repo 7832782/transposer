@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#123437">
+  <meta name="description" content="固定调简谱转调器：半音升降、全升号或全降号写法、调性分析与目标调推荐。离线可用。">
+  <title>转调器 · 固定调简谱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#scoreInput">跳到谱面输入</a>
+
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-sharp">#</span>
+          <span class="mark-flat">b</span>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">FIXED-DO&nbsp;&nbsp;/&nbsp;&nbsp;CHROMATIC TRANSPOSER</p>
+          <h1>转调器</h1>
+          <p class="lede">固定调简谱的半音升降、调性分析与移调。<span>为半音阶口琴而调。</span></p>
+        </div>
+      </div>
+      <div class="header-side">
+        <div class="privacy-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          本机计算 · 不联网 · 可离线使用
+        </div>
+        <div class="pitch-legend" aria-label="固定调对应：1 是 C，2 是 D，3 是 E，4 是 F，5 是 G，6 是 A，7 是 B">
+          <span><b>1</b>C</span>
+          <span><b>2</b>D</span>
+          <span><b>3</b>E</span>
+          <span><b>4</b>F</span>
+          <span><b>5</b>G</span>
+          <span><b>6</b>A</span>
+          <span><b>7</b>B</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="studio">
+      <section class="paper-card input-card" aria-labelledby="inputTitle">
+        <header class="card-head">
+          <div>
+            <span class="card-kicker">INPUT · 原谱</span>
+            <h2 id="inputTitle">把谱子放这里</h2>
+          </div>
+          <div class="card-actions">
+            <button class="ghost-btn" id="loadSample" type="button">载入示例</button>
+            <button class="ghost-btn" id="clearInput" type="button">清空</button>
+          </div>
+        </header>
+        <div class="input-wrap">
+          <textarea id="scoreInput" class="score-area" rows="20" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="固定调简谱输入" aria-describedby="inputHint scoreError"></textarea>
+        </div>
+        <div class="error-banner" id="scoreError" role="alert" hidden></div>
+        <footer class="card-foot">
+          <span id="inputStats">0 个音符</span>
+          <span class="foot-hint" id="inputHint"><code>()</code> 低八度　<code>[]</code> 高八度　<code>#</code> / <code>b</code> 半音</span>
+        </footer>
+      </section>
+
+      <aside class="control-deck" aria-label="转调控制台">
+        <section class="deck-section transpose-section" aria-labelledby="transposeTitle">
+          <div class="section-head">
+            <span class="step" aria-hidden="true">01</span>
+            <h2 id="transposeTitle">半音移位</h2>
+            <span class="section-side">手动升降</span>
+          </div>
+          <div class="transpose-row">
+            <button class="transpose-btn down" id="downSemitone" type="button" aria-label="降低一个半音" title="每个音降低半音">
+              <strong>−1</strong>
+              <span>降半音</span>
+            </button>
+            <div class="shift-readout" aria-live="polite" aria-atomic="true">
+              <div class="shift-value"><span id="shiftNumber">0</span><span class="shift-unit">半音</span></div>
+              <div id="shiftDescription">音高保持原样</div>
+            </div>
+            <button class="transpose-btn up" id="upSemitone" type="button" aria-label="升高一个半音" title="每个音升高半音">
+              <strong>+1</strong>
+              <span>升半音</span>
+            </button>
+          </div>
+          <div class="shift-tools">
+            <button class="tool-btn" id="resetShift" type="button">归零</button>
+            <button class="tool-btn" id="octaveHigher" type="button" title="在当前结果基础上升高一个八度">升八度</button>
+            <button class="tool-btn" id="octaveLower" type="button" title="在当前结果基础上降低一个八度">降八度</button>
+          </div>
+        </section>
+
+        <section class="deck-section spelling-section" aria-labelledby="spellingTitle">
+          <div class="section-head">
+            <span class="step" aria-hidden="true">02</span>
+            <h2 id="spellingTitle">半音写法</h2>
+            <button class="link-btn" id="openSpelling" type="button">等音微调</button>
+          </div>
+          <div class="segmented" id="spellingPreset" role="group" aria-label="半音写法">
+            <button class="spell-btn" type="button" data-preset="sharp" aria-pressed="true"><span class="glyph">#</span>全用升号</button>
+            <button class="spell-btn" type="button" data-preset="flat" aria-pressed="false"><span class="glyph">b</span>全用降号</button>
+          </div>
+          <p class="deck-note" id="spellingNote">升号写法：F 写作 #3，不使用 4。</p>
+        </section>
+
+        <section class="deck-section key-section" aria-labelledby="keyTitle">
+          <div class="section-head">
+            <span class="step" aria-hidden="true">03</span>
+            <h2 id="keyTitle">调性转换</h2>
+            <span class="section-side">原调 → 目标调</span>
+          </div>
+          <div class="key-grid">
+            <label class="select-field">
+              <span>原调</span>
+              <select class="deck-select" id="sourceKey" aria-label="原调"></select>
+            </label>
+            <label class="select-field">
+              <span>目标调</span>
+              <select class="deck-select" id="targetKey" aria-label="目标调"></select>
+            </label>
+          </div>
+          <p class="key-summary" id="keySummary">等待谱面</p>
+        </section>
+
+        <section class="deck-section analysis-section" aria-labelledby="analysisTitle">
+          <div class="section-head">
+            <span class="step" aria-hidden="true">04</span>
+            <h2 id="analysisTitle">调性分析</h2>
+            <select class="deck-select mode-select" id="modeFilter" aria-label="调式范围"></select>
+          </div>
+          <div class="analysis-body" id="analysisBody" aria-live="polite">
+            <div class="best-row">
+              <span class="best-key" id="bestKey">等待音符</span>
+              <span class="fit-pill" id="bestFit">—</span>
+            </div>
+            <div class="fit-track" aria-hidden="true"><span class="fit-fill" id="fitFill"></span></div>
+            <p class="analysis-detail" id="analysisDetail">输入谱子后自动识别调性。</p>
+            <ol class="candidate-list" id="candidateList"></ol>
+            <p class="analysis-method">计分口径参考 tonality-analysis：调内音 +1、调外音 −1。相对调式用主音、句末音与 K-S 轮廓区分。</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="paper-card output-card" aria-labelledby="outputTitle">
+        <header class="card-head">
+          <div>
+            <span class="card-kicker">OUTPUT · 移调结果</span>
+            <h2 id="outputTitle">可以直接照着吹</h2>
+          </div>
+          <div class="card-actions">
+            <button class="solid-btn" id="copyOutput" type="button">复制结果</button>
+          </div>
+        </header>
+        <div class="output-wrap">
+          <textarea id="scoreOutput" class="score-area score-output" rows="20" readonly spellcheck="false" wrap="off" aria-label="移调后的固定调简谱"></textarea>
+        </div>
+        <footer class="card-foot">
+          <span id="outputStats">等待移调</span>
+          <span class="foot-hint">保留原谱换行、空格与非音符文字</span>
+        </footer>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>所有计算都在浏览器里完成，谱面不会离开这台设备。</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span>固定调 · 半音阶口琴</span>
+    </footer>
+  </div>
+
+  <dialog class="spelling-dialog" id="spellingDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-head">
+        <div>
+          <span class="dialog-kicker">ENHARMONIC SPELLING</span>
+          <h2 id="dialogTitle">等音微调</h2>
+        </div>
+        <button class="dialog-close" id="closeSpelling" type="button" aria-label="关闭等音微调">×</button>
+      </header>
+      <p class="dialog-intro">同一音高，口琴上可能有不同的按法。<code>#3</code> 与 <code>4</code> 同高，<code>3</code> 与 <code>b4</code> 同高。预设一键选升号侧或降号侧；也可以逐音混搭，让一段谱同时照顾两种按键习惯。</p>
+      <div class="spelling-choices" id="spellingChoices" role="group" aria-label="逐音等音写法"></div>
+      <footer class="dialog-foot">
+        <div class="dialog-presets">
+          <button class="dialog-soft" id="dialogUseSharp" type="button">全部用升号侧</button>
+          <button class="dialog-soft" id="dialogUseFlat" type="button">全部用降号侧</button>
+        </div>
+        <button class="dialog-done" id="closeSpellingBottom" type="button">完成</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-note">这个转调器需要 JavaScript 才能在本机完成计算。</div>
+  </noscript>
+
+  <script src="core.js"></script>
+  <script src="sample.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
